@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HYPE TOWN | Ultimate Autonomous Visual AI Store</title>
+    <!-- Tailwind CSS Engine -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Premium Google & Bangla Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icon Pack -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif; 
+            background: radial-gradient(circle at top, #0f172a 0%, #020617 100%);
+            color: #fff; 
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(168, 85, 247, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(168, 85, 247, 0.3);
+        }
+        .cyber-glow { 
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.3); 
+            border: 1px solid rgba(168, 85, 247, 0.5); 
+        }
+        .custom-scroll::-webkit-scrollbar { width: 5px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #a855f7; border-radius: 10px; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Top AI Real-time Bar -->
+    <div class="bg-gradient-to-r from-purple-950 via-slate-900 to-indigo-950 border-b border-purple-500/20 text-purple-300 text-xs py-2 px-4 text-center flex items-center justify-center space-x-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="tracking-wide">Huma AI System Active: Connected to Supabase DB & Bangladesh Courier APIs</span>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <nav class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center border-b border-slate-800/60">
+        <div>
+            <h1 class="text-xl font-black tracking-tight uppercase">H<span class="text-purple-500">⚡</span>PE TOWN</h1>
+            <p class="text-[10px] text-purple-400 tracking-widest font-mono">AUTONOMOUS RETAIL</p>
+        </div>
+        <div class="flex items-center space-x-4">
+            <a href="https://wa.me/8801XXXXXXXXX" target="_blank" class="text-emerald-400 hover:text-emerald-300 text-lg" title="Order on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="#" class="text-blue-400 hover:text-blue-300 text-lg" title="Messenger Support"><i class="fa-brands fa-facebook-messenger"></i></a>
+        </div>
+    </nav>
+
+    <!-- Main Content Grid -->
+    <div class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Left Side: Trending Dashboard & Control Matrix -->
+        <div class="space-y-6">
+            <!-- Trending Product Analysis Dashboard -->
+            <div class="glass-card p-5 rounded-2xl">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-purple-400 mb-3"><i class="fa-solid fa-chart-line mr-1"></i> BD Trending Analysis</h3>
+                <div class="space-y-2 text-xs text-gray-400">
+                    <div class="flex justify-between items-center p-2 bg-slate-950/40 rounded-xl">
+                        <span>🔥 Oversized Streetwear</span>
+                        <span class="text-emerald-400 font-bold">High Demand</span>
+                    </div>
+                    <div class="flex justify-between items-center p-2 bg-slate-950/40 rounded-xl">
+                        <span>☕ Earth Tones (Coffee/Grey)</span>
+                        <span class="text-purple-400 font-bold">Viral Trend</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Status Matrix -->
+            <div class="glass-card p-5 rounded-2xl">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-3"><i class="fa-solid fa-server mr-1"></i> Architecture Nodes</h3>
+                <div id="ai-monitor-logs" class="p-3 bg-slate-950/80 rounded-xl border border-slate-800 text-[11px] font-mono space-y-1.5 text-gray-400">
+                    <p class="text-emerald-400"><i class="fa-solid fa-circle-check"></i> Frontend: GitHub Pages Live</p>
+                    <p class="text-purple-300"><i class="fa-solid fa-link"></i> DB Status: Supabase Ready</p>
+                    <p class="text-gray-500"><i class="fa-solid fa-spinner fa-spin"></i> Auto-Import: Listening to Supplier API...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Center/Right: Product Grid (2 Columns) -->
+        <div class="lg:col-span-2 space-y-6">
+            <div class="flex justify-between items-center">
+                <h2 class="text-lg font-bold text-gray-200">আজকের ড্রপ (Trending Collection)</h2>
+                <span class="text-xs bg-slate-800 text-gray-400 px-3 py-1 rounded-full"><i class="fa-solid fa-truck-fast mr-1"></i> সারাদেশে ক্যাশ অন ডেলিভারি</span>
+            </div>
+            
+            <div id="product-display-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <!-- Inserted Dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 🛍️ Premium Easy Order Form Popup -->
+    <div id="order-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-md p-6 relative">
+            <button onclick="closeOrderModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <h3 class="text-lg font-bold mb-1 text-white">সহজ অর্ডার প্রসেস</h3>
+            <p class="text-xs text-gray-400 mb-4">ফর্মটি পূরণ করুন, আমাদের এআই ডেলিভারি স্লট বুক করে নেবে।</p>
+            
+            <form id="checkout-form" onsubmit="handleOrderSubmit(event)" class="space-y-4 text-sm text-gray-300">
+                <input type="hidden" id="modal-product-name">
+                <div>
+                    <label class="block text-xs font-semibold mb-1">আপনার নাম *</label>
+                    <input type="text" required id="cust-name" placeholder="যেমন: রহিম আহমেদ" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs focus:border-purple-500 outline-none text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">মোবাইল নাম্বার *</label>
+                    <input type="tel" required id="cust-phone" placeholder="01XXXXXXXXX" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs focus:border-purple-500 outline-none text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">ডেলিভারি অ্যাড্রেস *</label>
+                    <textarea required id="cust-address" placeholder="বাসা নং, রোড নং, থানা, জেলা" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs focus:border-purple-500 outline-none text-white h-20"></textarea>
+                </div>
+                <div class="p-3 bg-slate-950 rounded-xl border border-purple-500/20 flex justify-between items-center">
+                    <span class="text-xs text-purple-300">অর্ডার ভ্যালু (ক্যাশ অন ডেলিভারি):</span>
+                    <span id="modal-product-price" class="font-bold text-purple-400"></span>
+                </div>
+                <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 rounded-xl transition-all shadow-lg text-xs uppercase tracking-wider">অর্ডার নিশ্চিত করুন ⚡</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 🤖 Huma AI Smart Assistant Interface -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        <div id="huma-chat-ui" class="hidden w-80 sm:w-96 bg-slate-900/95 backdrop-blur-xl rounded-2xl overflow-hidden mb-4 cyber-glow transition-all duration-300">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-purple-900 to-slate-900 p-4 flex justify-between items-center border-b border-purple-500/20">
+                <div class="flex items-center space-x-2.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <div>
+                        <span class="font-bold text-xs text-purple-200 tracking-wider block">Huma AI Assistant</span>
+                        <span class="text-[9px] text-gray-400 block">Supabase Intelligent Core</span>
+                    </div>
+                </div>
+                <button onclick="toggleHumaChat()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <!-- Messages Container -->
+            <div id="huma-messages" class="h-80 p-4 overflow-y-auto text-xs space-y-4 bg-slate-950/40 custom-scroll">
+                <div class="bg-purple-950/50 border border-purple-500/10 text-purple-200 p-3.5 rounded-2xl rounded-tl-none max-w-[88%] leading-relaxed">
+                    👋 Hi, I'm <b>Huma AI</b>! আপনার পার্সোনাল শপিং অ্যাসিস্ট্যান্ট।<br><br>
+                    আমি আপনাকে পণ্যের তথ্য দিতে পারি, ছবি দেখে প্রোডাক্ট ম্যাচ করতে পারি অথবা অর্ডার স্ট্যাটাস ট্র্যাকিং করতে সাহায্য করতে পারি। কীভাবে সাহায্য করবো বলুন?
+                </div>
+            </div>
+            
+            <!-- Controls & Inputs -->
+            <div class="p-3 bg-slate-900 border-t border-slate-800 flex items-center space-x-2">
+                <input type="file" id="huma-vision-upload" accept="image/*" class="hidden" onchange="humaImageEngine(event)">
+                <button onclick="document.getElementById('huma-vision-upload').click()" class="text-purple-400 bg-slate-950 border border-slate-800 p-2.5 rounded-xl hover:text-purple-300" title="Image Recognition (ছবি দিয়ে খুঁজুন)">
+                    <i class="fa-solid fa-camera"></i>
+                </button>
+                <input id="huma-input-field" type="text" placeholder="Huma-কে কিছু জিজ্ঞেস করুন..." class="w-full bg-slate-950 text-xs outline-none px-3 py-2.5 rounded-xl border border-slate-800 text-white focus:border-purple-500" onkeypress="if(event.key === 'Enter') sendHumaText()">
+                <button onclick="sendHumaText()" class="text-purple-400 bg-slate-950 border border-slate-800 p-2.5 rounded-xl hover:text-purple-300"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+
+        <!-- Float Trigger Button -->
+        <button onclick="toggleHumaChat()" class="w-14 h-14 bg-purple-600 text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-105 transition-transform border border-purple-400/30 dynamic-pulse relative">
+            <i class="fa-solid fa-robot text-xl"></i>
+            <span class="absolute -top-1 -right-1 bg-emerald-500 text-[9px] font-bold px-1.5 py-0.5 rounded-full text-white">Online</span>
+        </button>
+    </div>
+
+    <!-- ⚙️ BACKEND INTERACTION & FRONTEND UX SCRIPT -->
+    <script>
+        function toggleHumaChat() { document.getElementById('huma-chat-ui').classList.toggle('hidden'); }
+        
+        // Mock Supplier Dataset (Ready to sync with Supabase / API)
+        const productsDatabase = [
+            { id: 1, name: "Oversized Spread Floral T-Shirt - Coffee", price: "TK 553", originalPrice: "TK 790", image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=600", tags: "coffee brown oversized" },
+            { id: 2, name: "Oversized You Better Think Now - Black", price: "TK 553", originalPrice: "TK 790", image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=600", tags: "black oversized" },
+            { id: 3, name: "Oversized Spread Floral T-Shirt - Dim Grey", price: "TK 553", originalPrice: "TK 790", image: "https://images.unsplash.com/photo-1562157873-818bc0726f68?q=80&w=600", tags: "grey gray oversized" },
+            { id: 4, name: "Oversized You Better Think Now - Coffee", price: "TK 553", originalPrice: "TK 790", image: "https://images.unsplash.com/photo-1578932750294-f5075e85f44a?q=80&w=600", tags: "coffee brown oversized" }
+        ];
+
+        // Render Cards
+        window.onload = function() {
+            const container = document.getElementById('product-display-grid');
+            container.innerHTML = productsDatabase.map(p => `
+                <div class="glass-card p-4 rounded-2xl border border-slate-900" id="item-node-${p.id}">
+                    <img src="${p.image}" class="w-full aspect-[3/4] object-cover rounded-xl mb-3">
+                    <h4 class="text-xs font-bold text-gray-200 line-clamp-1">${p.name}</h4>
+                    <div class="flex justify-between items-center mt-3">
+                        <p class="text-purple-400 font-mono text-sm font-bold">${p.price} <span class="text-[10px] text-gray-500 line-through font-normal ml-1">${p.originalPrice}</span></p>
+                        <button onclick="openOrderModal('${p.name}', '${p.price}')" class="bg-purple-600 hover:bg-purple-700 text-white text-[11px] px-3 py-1.5 rounded-lg font-bold transition-all">Buy Now</button>
+                    </div>
+                </div>
+            `).join('');
+        };
+
+        // Easy Checkout Handler
+        function openOrderModal(name, price) {
+            document.getElementById('modal-product-name').value = name;
+            document.getElementById('modal-product-price').innerText = price;
+            document.getElementById('order-modal').classList.remove('hidden');
+        }
+        function closeOrderModal() { document.getElementById('order-modal').classList.add('hidden'); }
+
+        function handleOrderSubmit(e) {
+            e.preventDefault();
+            const payload = {
+                product: document.getElementById('modal-product-name').value,
+                name: document.getElementById('cust-name').value,
+                phone: document.getElementById('cust-phone').value,
+                address: document.getElementById('cust-address').value,
+                timestamp: new Date().toISOString()
+            };
+
+            // HERE: You will place fetch('YOUR_VERCEL_OR_SUPABASE_API', {method: 'POST', body: JSON.stringify(payload)})
+            console.log("Payload ready for Supabase / Courier API Pipeline:", payload);
+
+            alert(`ধন্যবাদ ${payload.name}! আপনার অর্ডারটি সফলভাবে প্রসেস করা হয়েছে। ভেরিফিকেশনের জন্য কিছুক্ষণের মধ্যে একটি কল পাবেন।`);
+            closeOrderModal();
+            document.getElementById('checkout-form').reset();
+        }
+
+        // Huma AI Text System
+        function sendHumaText() {
+            const field = document.getElementById('huma-input-field');
+            const msg = field.value.trim();
+            if(!msg) return;
+
+            const chat = document.getElementById('huma-messages');
+            chat.innerHTML += `<div class="bg-slate-800 text-gray-200 p-2.5 rounded-2xl rounded-tr-none max-w-[85%] ml-auto text-right">${msg}</div>`;
+            field.value = '';
+
+            setTimeout(() => {
+                let reply = "আমি ডাটাবেস চেক করে দেখেছি আপনার মেসেজ রিলেটেড প্রোডাক্টটি বর্তমানে স্টকে এভেইলেবল আছে। আপনি চাইলে সরাসরি 'Buy Now' বাটনে ক্লিক করে ক্যাশ অন ডেলিভারিতে অর্ডার প্লেস করতে পারেন।";
+                if(msg.includes('অর্ডার') || msg.includes('status')) reply = "আপনার মোবাইল নাম্বারটি দিন, আমি Supabase ডাটাবেস ভেরিফাই করে কুরিয়ার ট্র্যাকিং লিংক প্রোভাইড করছি।";
+                
+                chat.innerHTML += `<div class="bg-purple-950/60 border border-purple-500/10 text-purple-200 p-2.5 rounded-2xl rounded-tl-none max-w-[85%]">🤖 <b>Huma AI:</b> ${reply}</div>`;
+                chat.scrollTop = chat.scrollHeight;
+            }, 600);
+        }
+
+        // Huma AI Vision Image Recognition Simulation
+        function humaImageEngine(event) {
+            const file = event.target.files[0];
+            if(!file) return;
+
+            const chat = document.getElementById('huma-messages');
+            const logs = document.getElementById('ai-monitor-logs');
+
+            chat.innerHTML += `<div class="bg-slate-800 text-gray-200 p-2.5 rounded-2xl rounded-tr-none max-w-[85%] ml-auto text-right font-mono text-[10px]"><i class="fa-solid fa-image mr-1"></i> Scanning Image: ${file.name}</div>`;
+            logs.innerHTML += `<p class="text-purple-400">-> Vision Model Processing node...</p>`;
+
+            setTimeout(() => {
+                logs.innerHTML += `<p class="text-cyan-400">-> Filtering coffee brown templates...</p>`;
+                
+                chat.innerHTML += `
+                    <div class="bg-purple-950/60 border border-purple-500/10 text-purple-200 p-3 rounded-2xl rounded-tl-none max-w-[88%] leading-relaxed">
+                        🤖 <b>Huma AI:</b> ইমেজ রিকগনিশন সফল! আমি আপনার আপলোড করা ছবিতে <b>"Coffee Brown/Earth"</b> শেডের ফেব্রিক ও প্যাটার্ন আইডেন্টিফাই করেছি। ট্রেন্ড অ্যানালিটিক্স অনুযায়ী এটি এখন টপ ডিমান্ডে আছে। আপনার সুবিধার্থে ম্যাচিং আইটেমগুলো পেজে হাইলাইট করা হলো!
+                    </div>
+                `;
+                chat.scrollTop = chat.scrollHeight;
+
+                productsDatabase.forEach(p => {
+                    const el = document.getElementById(`item-node-${p.id}`);
+                    if(el) {
+                        if(p.tags.includes('coffee')) {
+                            el.style.borderColor = "#a855f7";
+                            el.style.boxShadow = "0 0 25px rgba(168, 85, 247, 0.5)";
+                        } else {
+                            el.style.borderColor = "rgba(15, 23, 42, 0.8)";
+                            el.style.boxShadow = "none";
+                        }
+                    }
+                });
+            }, 1800);
+        }
+    </script>
+</body>
+</html>
